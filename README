@@ -1,0 +1,68 @@
+Análisis de rentabilidad editorial — Proyecto Pubs
+
+Tecnologías: Python (pandas, numpy), Jupyter Notebook, Power BI
+
+
+Descripción del proyecto
+
+Analicé tres datasets de una editorial ficticia (Pubs) con el objetivo de evaluar la rentabilidad del catálogo de títulos y el desempeño de ventas por tienda. El análisis sirvió como base para la construcción de un dashboard en Power BI.
+
+Los datasets utilizados fueron:
+
+pubs_titles.csv — catálogo de títulos, precios, adelantos, regalías y ventas acumuladas
+pubs_sales.csv — transacciones de venta por tienda, orden y título
+pubs_stores.csv — información de las tiendas por ciudad y estado
+
+
+Objetivos principales
+
+
+Limpiar y validar la calidad de los tres datasets antes del análisis.
+Calcular KPIs clave de rentabilidad: revenue, costo por regalías y profit neto.
+Identificar los títulos más vendidos por cantidad y por revenue generado.
+Analizar el comportamiento de ventas por tienda y condición de pago.
+
+
+
+Responsabilidades y tareas clave
+
+Preparación y limpieza de datos
+
+
+Conversión de columnas de fecha al formato correcto (ord_date, pubdate).
+Auditoría de nulos, duplicados y tipos de dato en los tres datasets mediante función reutilizable.
+Exclusión de 2 títulos sin precio ni ventas registradas (MC3026, PC9999), identificados como no publicados, para evitar distorsión en los KPIs.
+
+
+Cálculo de KPIs de rentabilidad
+
+
+Revenue total calculado a partir del merge entre sales y titles (qty × price).
+Costo por regalías estimado como porcentaje del revenue (royalty / 100).
+Profit neto descontando regalías y adelantos (advance) pagados a autores.
+Ticket promedio por orden y cantidad promedio de unidades por pedido.
+
+
+Análisis de ventas
+
+
+Ranking de títulos más vendidos por volumen de unidades y por revenue generado.
+Identificación de tiendas con mayor concentración de compras.
+Revisión de condiciones de pago por cliente (Net 30, Net 60, ON invoice).
+
+
+Herramientas utilizadas
+
+
+Python: pandas, numpy
+Jupyter Notebook
+Power BI — dashboard complementario con visualización de KPIs
+
+
+Resultados destacados
+
+
+El catálogo activo (16 de 18 títulos) concentra la mayor parte del revenue en un grupo reducido de títulos, con diferencias marcadas entre géneros.
+Los costos por regalías y adelantos representan una porción significativa del revenue, lo que impacta directamente el profit neto.
+Algunas tiendas concentran la mayoría de las órdenes, lo que sugiere una dependencia alta en pocos canales de distribución.
+Los hallazgos del análisis en Python se complementan visualmente en el dashboard de Power BI.
